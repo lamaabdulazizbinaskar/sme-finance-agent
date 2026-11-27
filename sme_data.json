@@ -1,0 +1,14 @@
+{
+  "SME-001": {
+    "company_name": "Al Noor Trading",
+    "cr_number": "1010123456",
+    "vat_number": "",
+    "years_in_business": 3,
+    "invoices": [
+      {"id": "INV-1", "buyer": "Panda Retail", "amount": 120000, "status": "paid", "days_late": 0},
+      {"id": "INV-2", "buyer": "Panda Retail", "amount": 95000, "status": "unpaid", "days_late": 45},
+      {"id": "INV-3", "buyer": "Riyadh Foods", "amount": 30000, "status": "paid", "days_late": 0},
+      {"id": "INV-4", "buyer": "Panda Retail", "amount": 80000, "status": "unpaid", "days_late": 10}
+    ]
+  }
+}
