@@ -4,11 +4,35 @@ import json
 def load_data(company_id):
     with open("sme_data.json") as f:
         data = json.load(f)
-    return data.get(company_id)
+
+    # Search by ID (like SME-002)
+    if company_id in data:
+        return data[company_id]
+
+    # Search by name (like Al Noor Trading)
+    for key in data:
+        if data[key]["company_name"].lower() == company_id.strip().lower():
+            return data[key]
+
+    return None
+
+
+def get_company_profile(company_id: str) -> dict:
+    """Get basic company info: name, CR number, VAT number and years in business.
+    company_id can be the ID (like SME-002) or the company name."""
+    company = load_data(company_id)
+    if company is None:
+        return {"error": "Company not found"}
+
+    return {"company_name": company["company_name"],
+            "cr_number": company["cr_number"],
+            "vat_number": company["vat_number"],
+            "years_in_business": company["years_in_business"]}
 
 
 def calculate_totals(company_id: str) -> dict:
-    """Calculate total, paid and unpaid invoice amounts for a company."""
+    """Calculate total, paid and unpaid invoice amounts for a company.
+    company_id can be the ID (like SME-002) or the company name."""
     company = load_data(company_id)
     if company is None:
         return {"error": "Company not found"}
@@ -28,7 +52,8 @@ def calculate_totals(company_id: str) -> dict:
 
 
 def check_missing_fields(company_id: str) -> dict:
-    """Check which required company fields are missing for a bank application."""
+    """Check which required company fields are missing for a bank application.
+    company_id can be the ID (like SME-002) or the company name."""
     company = load_data(company_id)
     if company is None:
         return {"error": "Company not found"}
@@ -43,12 +68,20 @@ def check_missing_fields(company_id: str) -> dict:
 
 
 def flag_risks(company_id: str) -> dict:
-    """Find risks: late unpaid invoices and dependence on one buyer."""
+    """Find risks: no invoices, new company, late unpaid invoices and dependence on one buyer.
+    company_id can be the ID (like SME-002) or the company name."""
     company = load_data(company_id)
     if company is None:
         return {"error": "Company not found"}
 
     risks = []
+
+    if len(company["invoices"]) == 0:
+        risks.append("No invoice history, the bank cannot assess payment behavior")
+
+    if company["years_in_business"] < 2:
+        risks.append("New company, only " + str(company["years_in_business"]) + " year(s) in business")
+
     buyer_totals = {}
     total = 0
 

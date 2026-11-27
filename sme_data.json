@@ -1,6 +1,6 @@
 {
   "SME-001": {
-    "company_name": "Al Noor Trading",
+    "company_name": "",
     "cr_number": "1010123456",
     "vat_number": "",
     "years_in_business": 3,
@@ -9,6 +9,61 @@
       {"id": "INV-2", "buyer": "Panda Retail", "amount": 95000, "status": "unpaid", "days_late": 45},
       {"id": "INV-3", "buyer": "Riyadh Foods", "amount": 30000, "status": "paid", "days_late": 0},
       {"id": "INV-4", "buyer": "Panda Retail", "amount": 80000, "status": "unpaid", "days_late": 10}
+    ]
+  },
+  "SME-002": {
+    "company_name": "Al Noor Trading",
+    "cr_number": "1010234567",
+    "vat_number": "300123456700003",
+    "years_in_business": 8,
+    "invoices": [
+      {"id": "INV-1", "buyer": "Riyadh Foods", "amount": 150000, "status": "paid", "days_late": 0},
+      {"id": "INV-2", "buyer": "Gulf Home Stores", "amount": 90000, "status": "paid", "days_late": 0},
+      {"id": "INV-3", "buyer": "Eastern Markets", "amount": 110000, "status": "unpaid", "days_late": 0},
+      {"id": "INV-4", "buyer": "Gulf Home Stores", "amount": 60000, "status": "paid", "days_late": 5}
+    ]
+  },
+  "SME-003": {
+    "company_name": "Desert Build Contracting",
+    "cr_number": "1010345678",
+    "vat_number": "300234567800003",
+    "years_in_business": 1,
+    "invoices": [
+      {"id": "INV-1", "buyer": "Sahara Developments", "amount": 400000, "status": "unpaid", "days_late": 120},
+      {"id": "INV-2", "buyer": "Sahara Developments", "amount": 250000, "status": "unpaid", "days_late": 90},
+      {"id": "INV-3", "buyer": "Sahara Developments", "amount": 50000, "status": "paid", "days_late": 30}
+    ]
+  },
+  "SME-004": {
+    "company_name": "Green Pack Industries",
+    "cr_number": "1010456789",
+    "vat_number": "300345678900003",
+    "years_in_business": 5,
+    "invoices": [
+      {"id": "INV-1", "buyer": "Riyadh Foods", "amount": 70000, "status": "paid", "days_late": 0},
+      {"id": "INV-2", "buyer": "Fresh Dairy Co", "amount": 85000, "status": "unpaid", "days_late": 20},
+      {"id": "INV-3", "buyer": "Eastern Markets", "amount": 40000, "status": "unpaid", "days_late": 60},
+      {"id": "INV-4", "buyer": "Fresh Dairy Co", "amount": 55000, "status": "paid", "days_late": 0}
+    ]
+  },
+  "SME-005": {
+    "company_name": "Najd Medical Supplies",
+    "cr_number": "",
+    "vat_number": "300456789000003",
+    "years_in_business": 2,
+    "invoices": []
+  },
+  "SME-006": {
+    "company_name": "Coastal Logistics",
+    "cr_number": "4030567890",
+    "vat_number": "300567890100003",
+    "years_in_business": 12,
+    "invoices": [
+      {"id": "INV-1", "buyer": "Red Sea Ports", "amount": 600000, "status": "paid", "days_late": 0},
+      {"id": "INV-2", "buyer": "Jeddah Imports", "amount": 350000, "status": "unpaid", "days_late": 15},
+      {"id": "INV-3", "buyer": "Red Sea Ports", "amount": 420000, "status": "unpaid", "days_late": 0},
+      {"id": "INV-4", "buyer": "Gulf Home Stores", "amount": 180000, "status": "paid", "days_late": 0},
+      {"id": "INV-5", "buyer": "Jeddah Imports", "amount": 90000, "status": "unpaid", "days_late": 75}
     ]
   }
 }
